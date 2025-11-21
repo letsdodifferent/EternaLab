@@ -3,11 +3,7 @@
 import { User, Languages, Rocket, LogOut } from "lucide-react";
 import { PopoverContent } from "../ui/popover";
 
-interface ProfilePopupProps {
-    onClose: () => void;
-}
-
-export function ProfilePopup({ onClose }: ProfilePopupProps) {
+export function ProfilePopup() {
     return (
         <PopoverContent
             className="w-[240px] p-1 bg-[#14151a] border-[#27272a] rounded-xl shadow-2xl overflow-hidden"

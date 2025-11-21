@@ -1,7 +1,7 @@
 "use client"
 
 import { Twitter, Send, Globe, TrendingUp, BarChart3, Copy } from "lucide-react";
-import { cn } from "@/app/lib/utils";
+
 import {
     Tooltip,
     TooltipContent,

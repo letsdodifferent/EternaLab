@@ -172,7 +172,7 @@ export function DepositModal({ isOpen, onClose }: DepositModalProps) {
 
                     {/* Onramper Link */}
                     <div className="text-[11px] text-gray-400 text-center">
-                        Don't have any {chainName}? <a href="#" className="text-blue-500 hover:underline">Buy through Onramper.</a>
+                        Don&apos;t have any {chainName}? <a href="#" className="text-blue-500 hover:underline">Buy through Onramper.</a>
                     </div>
 
                     {/* Copy Button */}

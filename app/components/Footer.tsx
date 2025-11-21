@@ -1,6 +1,6 @@
 "use client"
 
-import { Monitor, Wifi, Globe, MessageSquare, X, FileText, Settings, Wallet, Twitter, Activity, LayoutGrid } from "lucide-react";
+import { Monitor, Globe, MessageSquare, X, FileText, Settings, Wallet, Twitter, Activity, LayoutGrid } from "lucide-react";
 
 export function Footer() {
     return (

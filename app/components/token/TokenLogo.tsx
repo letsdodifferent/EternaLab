@@ -5,13 +5,12 @@ import { cn } from "@/app/lib/utils";
 
 interface TokenLogoProps {
     logo: string;
-    symbol: string;
     verified: boolean;
     size?: 'sm' | 'md' | 'lg';
     className?: string;
 }
 
-export function TokenLogo({ logo, symbol, verified, size = 'md', className }: TokenLogoProps) {
+export function TokenLogo({ logo, verified, size = 'md', className }: TokenLogoProps) {
     const sizes = {
         sm: 'w-8 h-8 text-base',
         md: 'w-11 h-11 text-xl',

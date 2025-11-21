@@ -1,14 +1,13 @@
 "use client";
 
 import { Copy, ArrowRightLeft } from "lucide-react";
+import Image from 'next/image';
 import { PopoverContent } from "../ui/popover";
 import { useAppSelector } from "@/app/lib/hooks";
 
-interface WalletPopupProps {
-    onClose: () => void;
-}
 
-export function WalletPopup({ onClose }: WalletPopupProps) {
+
+export function WalletPopup() {
     const selectedChain = useAppSelector((state) => state.ui.selectedChain);
 
     const chainName = selectedChain === 'BNB' ? 'BNB Chain' : 'Solana';
@@ -46,7 +45,7 @@ export function WalletPopup({ onClose }: WalletPopupProps) {
                 <div className="flex items-center justify-between mb-6">
                     {/* Native Token */}
                     <div className="flex items-center gap-2">
-                        <img src={chainLogo} alt={chainTicker} className="w-5 h-5 object-contain" />
+                        <Image src={chainLogo} alt={chainTicker} width={20} height={20} className="w-5 h-5 object-contain" />
                         <span className="text-lg font-medium text-white">0</span>
                     </div>
 
@@ -71,7 +70,12 @@ export function WalletPopup({ onClose }: WalletPopupProps) {
 
                 {/* Action Buttons */}
                 <div className="grid grid-cols-2 gap-3">
-                    <button className="py-2 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-medium rounded-lg transition-colors">
+                    <button className="py-2 px-4 bg-[#3b82f6] hover:bg-[#2563eb] text-white text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                        </svg>
                         Deposit
                     </button>
                     <button className="py-2 bg-[#1a1b1e] hover:bg-[#27272a] border border-[#27272a] text-white text-sm font-medium rounded-lg transition-colors">

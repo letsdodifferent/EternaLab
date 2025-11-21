@@ -1,9 +1,8 @@
 "use client";
 
-import { Search, Clock, TrendingUp, BarChart2, Droplet, GraduationCap, Hand } from "lucide-react";
+import { Clock, TrendingUp, BarChart2, Droplet, GraduationCap, Hand } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/app/lib/utils";
 
 interface SearchPopupProps {
     isOpen: boolean;

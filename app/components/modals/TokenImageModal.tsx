@@ -1,9 +1,7 @@
-"use client"
-
-import { X } from "lucide-react";
+"use client";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
+import { X } from "lucide-react";
 import { Token } from "@/app/hooks/useTokenSocket";
-import { cn } from "@/app/lib/utils";
 
 interface TokenImageModalProps {
     token: Token;

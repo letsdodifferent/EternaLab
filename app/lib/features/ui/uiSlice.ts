@@ -8,12 +8,16 @@ interface UiState {
     sortField: SortField;
     sortDirection: SortDirection;
     selectedChain: Chain;
+    quickBuySize: 'small' | 'large' | 'mega' | 'ultra';
+    mcFontSize: 'small' | 'large';
 }
 
 const initialState: UiState = {
     sortField: 'created',
     sortDirection: 'desc',
-    selectedChain: 'BNB', // Default to BNB as per previous context, or SOL if preferred
+    selectedChain: 'BNB',
+    quickBuySize: 'small',
+    mcFontSize: 'small',
 };
 
 export const uiSlice = createSlice({
@@ -34,8 +38,14 @@ export const uiSlice = createSlice({
         setSelectedChain: (state, action: PayloadAction<Chain>) => {
             state.selectedChain = action.payload;
         },
+        setQuickBuySize: (state, action: PayloadAction<'small' | 'large' | 'mega' | 'ultra'>) => {
+            state.quickBuySize = action.payload;
+        },
+        setMcFontSize: (state, action: PayloadAction<'small' | 'large'>) => {
+            state.mcFontSize = action.payload;
+        },
     },
 });
 
-export const { setSortField, setSortDirection, setSelectedChain } = uiSlice.actions;
+export const { setSortField, setSortDirection, setSelectedChain, setQuickBuySize, setMcFontSize } = uiSlice.actions;
 export default uiSlice.reducer;

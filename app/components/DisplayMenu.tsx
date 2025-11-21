@@ -6,16 +6,17 @@ import {
     DropdownMenuContent,
     DropdownMenuTrigger,
     DropdownMenuSeparator,
-    DropdownMenuCheckboxItem,
 } from "./ui/dropdown-menu";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import { Switch } from "./ui/switch";
 import { Menu } from "lucide-react";
 import { cn } from "@/app/lib/utils";
+import { useAppDispatch, useAppSelector } from "@/app/lib/hooks";
+import { setMcFontSize, setQuickBuySize } from "@/app/lib/features/ui/uiSlice";
 
 export function DisplayMenu() {
-    const [metrics, setMetrics] = useState<'small' | 'large'>('small');
-    const [quickBuy, setQuickBuy] = useState<'small' | 'large' | 'mega' | 'ultra'>('small');
+    const dispatch = useAppDispatch();
+    const { mcFontSize, quickBuySize } = useAppSelector((state) => state.ui);
     const [theme, setTheme] = useState<'grey' | 'color'>('color');
 
     // Layout toggles
@@ -50,10 +51,10 @@ export function DisplayMenu() {
                     <div className="text-xs font-semibold text-gray-400 mb-2">Metrics</div>
                     <div className="grid grid-cols-2 gap-2">
                         <button
-                            onClick={() => setMetrics('small')}
+                            onClick={() => dispatch(setMcFontSize('small'))}
                             className={cn(
                                 "px-3 py-2 rounded-md text-xs font-medium transition-colors",
-                                metrics === 'small'
+                                mcFontSize === 'small'
                                     ? 'bg-[#3a3b3e] text-white'
                                     : 'bg-[#27272a] text-gray-400 hover:bg-[#2f3033]'
                             )}
@@ -62,10 +63,10 @@ export function DisplayMenu() {
                             <div className="text-[10px] text-gray-500">Small</div>
                         </button>
                         <button
-                            onClick={() => setMetrics('large')}
+                            onClick={() => dispatch(setMcFontSize('large'))}
                             className={cn(
                                 "px-3 py-2 rounded-md text-xs font-medium transition-colors",
-                                metrics === 'large'
+                                mcFontSize === 'large'
                                     ? 'bg-[#3a3b3e] text-white'
                                     : 'bg-[#27272a] text-gray-400 hover:bg-[#2f3033]'
                             )}
@@ -83,17 +84,17 @@ export function DisplayMenu() {
                     <div className="text-xs font-semibold text-gray-400 mb-2">Quick Buy</div>
                     <div className="grid grid-cols-4 gap-2">
                         {[
-                            { value: 'small', label: 'Small', sol: '0.1' },
-                            { value: 'large', label: 'Large', sol: '0.5' },
-                            { value: 'mega', label: 'Mega', sol: '1' },
-                            { value: 'ultra', label: 'Ultra', sol: '5' }
+                            { value: 'small' as const, label: 'Small', sol: '0.1' },
+                            { value: 'large' as const, label: 'Large', sol: '0.5' },
+                            { value: 'mega' as const, label: 'Mega', sol: '1' },
+                            { value: 'ultra' as const, label: 'Ultra', sol: '5' }
                         ].map((option) => (
                             <button
                                 key={option.value}
-                                onClick={() => setQuickBuy(option.value as any)}
+                                onClick={() => dispatch(setQuickBuySize(option.value))}
                                 className={cn(
                                     "px-2 py-1.5 rounded-md text-xs font-medium transition-colors flex flex-col items-center gap-0.5",
-                                    quickBuy === option.value
+                                    quickBuySize === option.value
                                         ? 'bg-primary/20 text-primary border border-primary/50'
                                         : 'bg-[#27272a] text-gray-400 hover:bg-[#2f3033] border border-transparent'
                                 )}
